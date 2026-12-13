@@ -1,0 +1,7 @@
+*.class
+*.jar
+target/
+build/
+.gradle/
+.idea/
+local-out/
