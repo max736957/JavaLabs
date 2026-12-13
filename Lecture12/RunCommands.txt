@@ -1,0 +1,43 @@
+# Java (з кореня Lecture12)
+mkdir -p out/kotlin
+javac -encoding UTF-8 -d out java/*.java
+# Kotlin (Linux/macOS): вказати шлях до актуального kotlinx-coroutines-core-jvm.jar
+export COROUTINES=/path/to/kotlinx-coroutines-core-jvm.jar
+kotlinc kotlin/*.kt -classpath "$COROUTINES" -d out/kotlin
+# Windows: замінити : між шляхами classpath на ; та використати свій шлях до JAR.
+
+java -cp out ImmutableDate
+java -cp out HigherOrder
+java -cp out UniversityRecursion
+java -cp out Closure
+java -cp out CapturedLocal
+java -cp out LazyStream
+java -cp out CurryAdd
+java -cp out PureFunctions
+java -cp out Deposit
+java -cp out CurryPrefix
+java -cp out TailRecursion
+java -cp out LazyOperations
+java -cp out PartialApplication
+java -cp out ImmutableList
+kotlin -classpath "out/kotlin" ComposeKt
+kotlin -classpath "out/kotlin" KotlinClosureKt
+kotlin -classpath "out/kotlin" PartialAddKt
+kotlin -classpath "out/kotlin" PointCopyKt
+kotlin -classpath "out/kotlin" LazyValueKt
+kotlin -classpath "out/kotlin" SequenceTraceKt
+kotlin -classpath "out/kotlin" SequenceResultKt
+clojure -M clojure/comprehension.clj
+clojure -M clojure/lazy_sequence.clj
+java -cp out TransactionDemo
+java -cp out FutureDemo
+java -cp out FutureEither
+java -cp out ParallelStreamDemo
+kotlin -classpath "out/kotlin:$COROUTINES" CoroutineDemoKt
+javap -c -p -classpath out/kotlin 'CoroutineDemoKt$main$1$1'
+kotlin -classpath "out/kotlin:$COROUTINES" DispatchDemoKt
+clojure -M clojure/persistent_versions.clj
+clojure -M clojure/transient_vector.clj
+clojure -M clojure/parallel_calls.clj
+clojure -M clojure/stm.clj
+clojure -M clojure/agents.clj
