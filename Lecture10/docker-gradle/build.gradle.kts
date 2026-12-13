@@ -1,0 +1,6 @@
+plugins { application }
+java { toolchain { languageVersion.set(JavaLanguageVersion.of(21)) } }
+application { mainClass.set("com.university.Main") }
+tasks.jar { manifest { attributes("Main-Class" to application.mainClass.get()) } }
+dependencies { implementation("org.apache.commons:commons-lang3:3.17.0") }
+repositories { mavenCentral() }
