@@ -1,0 +1,31 @@
+javac -encoding UTF-8 Examples.java
+
+java StudentThread
+java Task
+java NamedThread
+java FactoryExample
+java ThreeThreads
+java MoreThreads
+java CheckThreadStatus
+java JoinExample
+java Priority
+java SyncTask
+java SharedResource
+java Library
+java Printer
+java PauseResumeDemo
+java EnumExample
+java EnumSwitch
+java EnumValues
+java EnumConstructor
+java EnumCompare
+java CharacterBoxing
+java WrapperExample
+java AutoboxExample
+java MethodBoxing
+java ExpressionExample
+java BoxingSwitch
+java BoxingEfficiency
+java QuadraticEquation
+java AnnotationExample
+java InstanceOfExample
