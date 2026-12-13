@@ -1,0 +1,124 @@
+3. Динамічний виклик методу
+javac -encoding UTF-8 -d out/03 examples/03/*.java
+java -cp out/03 UniversityEvent; javap -c -cp out/03 UniversityEvent | grep -E 'invokevirtual.*participate'
+
+4. Віртуальний виклик
+javac -encoding UTF-8 -d out/04 examples/04/*.java
+java -cp out/04 University; javap -c -cp out/04 University | grep -E 'invokevirtual.*introduce'
+
+5. Виклик методу інтерфейсу
+javac -encoding UTF-8 -d out/05 examples/05/*.java
+java -cp out/05 UniversityConference; javap -c -cp out/05 UniversityConference | grep invokeinterface
+
+6. Конструктори та приватні методи
+javac -encoding UTF-8 -d out/06 examples/06/*.java
+java -cp out/06 UniversityApp; javap -c -p -cp out/06 University | grep -E 'invoke.*(setup|<init>)'
+
+7. Фінальні методи
+javac -encoding UTF-8 -d out/07 examples/07/*.java
+java -cp out/07 UniversityApp; javap -c -cp out/07 UniversityApp | grep -E 'invokevirtual.*startCourse'
+
+8. Рефлексія
+javac -encoding UTF-8 -d out/08 examples/08/*.java
+java -cp out/08 ReflectionDemo
+
+9. Повторні виклики через рефлексію
+javac -encoding UTF-8 -d out/09 examples/09/*.java
+java -cp out/09 ReflectionOptimizedDemo | sort | uniq -c
+
+10. MethodHandle
+javac -encoding UTF-8 -d out/10 examples/10/*.java
+java -cp out/10 MethodHandleDemo
+
+11. MethodType
+javac -encoding UTF-8 -d out/11 examples/11/*.java
+java -cp out/11 MethodTypeDemo
+
+12. Дескриптор методу
+javac -encoding UTF-8 -d out/12 examples/12/*.java
+java -cp out/12 DescriptorDemo
+
+13. Доступ до приватного методу
+javac -encoding UTF-8 -d out/13 examples/13/*.java
+java -cp out/13 PrivateAccessDemo
+
+14. CallSite та динамічний виклик
+javac -encoding UTF-8 -d out/14 examples/14/*.java
+java -cp out/14 InvokeDynamicDemo
+
+15. Лямбда-вираз та invokedynamic
+javac -encoding UTF-8 -d out/15 examples/15/*.java
+java -cp out/15 LambdaExample; javap -c -p -cp out/15 LambdaExample | grep invokedynamic
+
+16. Конкатенація рядків
+javac -encoding UTF-8 -d out/16 examples/16/*.java
+java -cp out/16 StringConcatExample; javap -c -cp out/16 StringConcatExample | grep invokedynamic
+
+17. Компактні рядки
+javac -encoding UTF-8 -d out/17 examples/17/*.java
+java -cp out/17 CompactStringExample
+
+18. Вкладені класи та nestmates
+javac -encoding UTF-8 -d out/18 examples/18/*.java
+java -cp out/18 Outer; javap -v -cp out/18 'Outer$Inner' | grep -E 'NestHost:|getfield.*Outer.i'
+
+19. AtomicInteger замість Unsafe
+javac -encoding UTF-8 -d out/19 examples/19/*.java
+java -cp out/19 AtomicAccount
+
+20. Compare-and-set
+javac -encoding UTF-8 -d out/20 examples/20/*.java
+java -cp out/20 AccountWithCas
+
+21. VarHandle і CAS
+javac -encoding UTF-8 -d out/21 examples/21/*.java
+java -cp out/21 VarHandleExample
+
+22. VarHandle: getAndAdd
+javac -encoding UTF-8 -d out/22 examples/22/*.java
+java -cp out/22 StudentAccount
+
+23. Приховані класи
+javac -encoding UTF-8 -d out/23 examples/23/*.java
+(cd out/23 && java HiddenClassDemo)
+
+24. Amber: вираз switch
+javac -encoding UTF-8 -d out/24 examples/24/*.java
+java -cp out/24 AmberDemo
+
+25. Panama: Foreign Function & Memory
+javac --enable-preview --release 21 -encoding UTF-8 -d out/25 examples/25/*.java
+java --enable-preview -cp out/25 PanamaDemo
+
+26. Panama: jextract
+jextract --output gen --target-package org.libspng --include-dir /path/to/include --library spng /path/to/include/spng.h
+javac -d out/26 $(find gen -name "*.java") examples/26/PngReader.java
+java --enable-native-access=ALL-UNNAMED -cp out/26 PngReader
+
+27. Panama: виділення пам’яті
+javac --enable-preview --release 21 -encoding UTF-8 -d out/27 examples/27/*.java
+java --enable-preview -cp out/27 MemoryDemo
+
+28. Loom: запуск віртуального потоку
+javac -encoding UTF-8 -d out/28 examples/28/*.java
+java -cp out/28 LoomDemo
+
+29. 20 000 задач у віртуальних потоках
+javac -encoding UTF-8 -d out/29 examples/29/*.java
+java -cp out/29 VirtualTasks
+
+30. Thread.ofVirtual
+javac -encoding UTF-8 -d out/30 examples/30/*.java
+java -cp out/30 VirtualThreadDemo
+
+31. Thread.Builder
+javac -encoding UTF-8 -d out/31 examples/31/*.java
+java -cp out/31 ThreadBuilderDemo
+
+32. Valhalla: звичайний record Point3D
+javac -encoding UTF-8 -d out/32 examples/32/*.java
+java -cp out/32 Point3D
+
+33. Ідентичність об’єктів
+javac -encoding UTF-8 -d out/33 examples/33/*.java
+java -cp out/33 IdentityDemo
