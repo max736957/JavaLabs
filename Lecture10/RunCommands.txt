@@ -1,0 +1,149 @@
+Запускати кожен приклад із кореня Lecture10 (Bash).
+Команди з Docker 36-39 послідовні. Для Kubernetes спочатку створити образ myapp:1.0.
+
+Слайд 7. Життєвий цикл Maven
+cd maven
+mvn --version
+mvn clean compile
+mvn test-compile
+mvn test
+mvn package
+mvn install
+
+Слайд 9. Маніфест JAR
+cd maven
+mvn clean package
+java -jar target/student-management-1.0-SNAPSHOT.jar
+
+Слайд 10. Java та Kotlin у Maven
+cd kotlin-maven
+mvn clean package
+
+Слайд 11. JUnit і Failsafe
+cd maven
+mvn test
+mvn verify
+
+Слайд 12. Виключення залежностей
+cd dependencies
+mvn -f data-handler-1.0/pom.xml install
+mvn -f data-handler-2.0/pom.xml install
+mvn -f course-manager/pom.xml install
+mvn -f app/pom.xml dependency:tree
+
+Слайд 13. JaCoCo
+cd maven
+mvn verify
+# target/site/jacoco/index.html
+
+Слайд 14. Багатоверсійний JAR
+cd multi-release
+mvn clean package
+java -cp target/multi-release-1.0-SNAPSHOT.jar demo.Main
+
+Слайд 15. Модулі Maven
+cd modules
+mvn clean package
+java --module-path modlib/target/modlib-1.0-SNAPSHOT.jar:modapp/target/modapp-1.0-SNAPSHOT.jar -m com.university.modapp/com.university.modapp.Main
+
+Слайд 16. Власний Maven-плагін
+cd maven-plugin
+mvn install
+mvn com.university:university-maven-plugin:1.0-SNAPSHOT:university
+
+Слайд 17. Gradle Groovy
+cd gradle-groovy
+gradle hello
+
+Слайд 18. Завдання Gradle
+cd gradle-groovy
+gradle tasks
+gradle customTask
+gradle build --dry-run
+
+Слайд 19. Gradle Kotlin
+cd gradle-kotlin
+gradle hello
+gradle build
+
+Слайд 20. Плагін base
+cd gradle-base
+gradle customTask
+gradle build
+
+Слайд 21. Збірка Gradle
+cd gradle-app
+gradle build
+java -jar build/libs/university.jar
+
+Слайд 22. Кеш Gradle
+cd gradle-app
+gradle clean build --build-cache
+gradle clean build --build-cache
+
+Слайд 23. Залежності Gradle
+cd gradle-app
+gradle dependencies --configuration runtimeClasspath
+
+Слайд 24. Тести Gradle
+cd gradle-app
+gradle test
+# build/reports/tests/test/index.html
+
+Слайд 25. Модулі Gradle
+cd gradle-module
+gradle build
+jar --describe-module --file build/libs/modlib.jar
+
+Слайд 26. Кастомне завдання Gradle
+cd gradle-app
+gradle universityTask
+
+Слайд 31. HelloDocker
+cd docker-hello
+docker build -t hello .
+docker run --rm hello java -version
+docker run --rm hello
+
+Слайд 34. Gradle installDist
+cd docker-gradle
+gradle wrapper --gradle-version 8.12.1
+gradle installDist
+
+Слайд 35. Багатоступеневий Docker
+cd docker-gradle
+gradle wrapper --gradle-version 8.12.1
+docker build -t docker-gradle-multi .
+docker run --rm docker-gradle-multi
+
+Слайд 36. HTTP і порти Docker
+cd docker-web
+docker build -t myapp:1.0 .
+docker run -d --name hello-container -p 9000:8080 myapp:1.0
+curl http://localhost:9000/hello
+
+Слайд 37. Docker Compose
+cd docker-web
+docker compose up --build -d
+curl http://localhost:8080/hello
+docker compose down
+
+Слайд 38. Налагодження Docker
+docker exec -it hello-container bash
+docker run --rm -p 127.0.0.1:8090:8090 -e "JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8090" myapp:1.0
+
+Слайд 39. Журнали Docker
+docker logs hello-container
+docker cp hello-container:/log/application.log .
+docker rm -f hello-container
+
+Слайд 41. Kubernetes
+minikube start
+minikube image load myapp:1.0
+kubectl get nodes
+kubectl get pods
+kubectl describe nodes
+kubectl create deployment myapp --image=myapp:1.0
+kubectl get deployments
+kubectl expose deployment myapp --type=NodePort --port=8080
+kubectl port-forward service/myapp 8080:8080
