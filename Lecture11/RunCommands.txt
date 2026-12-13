@@ -1,0 +1,71 @@
+Запуск із папки Lecture11, крім команд Clojure.
+
+11. TDD: червоний етап
+mvn -f unit/pom.xml -Dtest=TicketRevenueRedTest test
+
+12. TDD: зелений етап
+mvn -f unit/pom.xml -Dtest=TicketRevenueGreenTest test
+
+13. TDD: рефакторинг
+mvn -f unit/pom.xml -Dtest=TicketRevenueRefactoredTest test
+
+14. TDD: граничні випадки
+mvn -f unit/pom.xml -Dtest=TicketRevenueTest test
+
+16. Dummy і Stub
+mvn -f unit/pom.xml -Dtest=DummyTest,StubTest test
+
+17. Fake
+mvn -f unit/pom.xml -Dtest=FakeTest test
+
+18. Mock (Mockito)
+mvn -f unit/pom.xml -Dtest=MockTest test
+
+21. Конфігурація JUnit
+mvn -f unit/pom.xml test
+gradle -p unit test
+
+22–24. Міграція JUnit, розширення, винятки
+mvn -f unit/pom.xml -Dtest=LegacyRevenueTest,LifecycleTest,ExtensionTest,ExceptionTest test
+
+26. Підключення Testcontainers
+mvn -f containers/pom.xml test
+gradle -p containers test
+
+27–28. Redis та логи
+mvn -f containers/pom.xml -Dtest=RedisTest test
+
+29. PostgreSQL
+mvn -f containers/pom.xml -Dtest=PostgresTest test
+
+30. Selenium
+mvn -f containers/pom.xml -Dtest=SeleniumTest test
+
+31. Spek і Kotlin
+gradle -p spek test
+
+32. Clojure: модульний тест
+cd clojure
+clojure -M unit.clj
+
+33. Clojure: специфікації
+cd clojure
+clojure -M spec.clj
+
+34. Clojure: test.check
+cd clojure
+clojure -M properties.clj
+
+Локальні перевірки (Linux/bash):
+javac -encoding UTF-8 -d local-out unit/src/main/java/demo/*.java local/LocalChecks.java
+java -cp local-out demo.LocalChecks revenue
+java -cp local-out demo.LocalChecks red
+java -cp local-out demo.LocalChecks green
+java -cp local-out demo.LocalChecks refactor
+java -cp local-out demo.LocalChecks bounds
+java -cp local-out demo.LocalChecks dummy
+java -cp local-out demo.LocalChecks stub
+java -cp local-out demo.LocalChecks fake
+java -cp local-out demo.LocalChecks calculator
+kotlinc spek/src/main/kotlin/Price.kt local/CacheCheck.kt -include-runtime -d local-out/cache.jar
+java -jar local-out/cache.jar
