@@ -1,0 +1,30 @@
+javac -encoding UTF-8 -d out examples/*.java
+javac -encoding UTF-8 -d mods --module-source-path modules -m university.courseManager,university.dataManager,university.databaseModule,university.inspector,university.management,university.records,university.reflectionModule,university.studentManager,university.translation,userfuncs,userfuncsimp
+javac -encoding UTF-8 -d registration-out --module-source-path registration -m university.studentManager,university.courseManager
+jlink --module-path mods --add-modules university.management --output image
+
+java -cp out LambdaExample
+java -cp out StudentScoreDemo
+java -cp out GradeCheckerDemo
+java -cp out BlockLambdaDemo
+java -cp out GenericLambdaDemo
+java -cp out CaptureDemo
+java -cp out LambdaExceptionDemo
+java -cp out StaticMethodReference
+java -cp out InstanceMethodReference
+java -cp out ConstructorReference
+java -cp out FunctionalInterfaces
+java -cp out GenericsDemo
+java -cp out BoundedGenerics
+java -cp out GenericRestrictions
+java -cp out GenericExceptionDemo
+java -cp out LegacyApp
+java --module-path mods -m university.management/com.university.students.Main
+java --module-path mods -m university.dataManager/university.data.Main
+java --module-path mods -m university.studentManager/university.Main
+java --module-path mods -m university.translation/university.translation.Main
+java --module-path mods -m userfuncs/binaryfuncs.UniversityAppDemo
+java --module-path mods -m university.reflectionModule/university.reflection.Main
+java --module-path mods -m university.inspector/university.inspector.Main
+java --module-path registration-out -m university.studentManager/university.student.Main
+image/bin/java -m university.management/com.university.students.Main
