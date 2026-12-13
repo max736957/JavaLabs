@@ -1,0 +1,13 @@
+package demo;
+
+import java.math.BigDecimal;
+
+public class TicketRevenueGreen {
+    public BigDecimal estimateTotalRevenue(int numberOfTicketsSold) {
+        BigDecimal totalRevenue = BigDecimal.ZERO;
+        if (numberOfTicketsSold == 1) {
+            totalRevenue = new BigDecimal("50");
+        }
+        return totalRevenue;
+    }
+}
